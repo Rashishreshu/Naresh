@@ -2,214 +2,345 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Navi Hans | Web Developer Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --accent-color: #FF4D30;
+            --card-bg: #111111;
+            --text-white: #ffffff;
+            --font-main: 'Montserrat', sans-serif;
+            --safe-area-inset-bottom: env(safe-area-inset-bottom);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Desktop Header */
+        header {
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo { font-weight: 900; font-size: 1.1rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent-color); display: inline; }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* Mobile Bottom Nav (App Style) */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 0 calc(10px + var(--safe-area-inset-bottom));
+            justify-content: space-around;
+            z-index: 1000;
+            border-top: 1px solid #222;
+        }
+
+        .mobile-nav a {
+            color: #777;
+            text-decoration: none;
+            font-size: 0.65rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .mobile-nav a.active { color: var(--accent-color); }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            padding: 0 8%;
+            position: relative;
+        }
+
+        .hero-content { flex: 1.2; z-index: 2; }
+        .hero-image { flex: 0.8; height: 100vh; position: relative; }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mask-image: linear-gradient(to left, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 50%, transparent 100%);
+        }
+
+        .subtitle {
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .btn-main {
+            background: var(--accent-color);
+            color: white;
+            padding: 18px 35px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-main:active { transform: scale(0.95); }
+
+        /* Pricing Grid */
+        .section-title { font-size: 2.2rem; font-weight: 900; margin-bottom: 40px; }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 60px 0;
+        }
+
+        .price-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 35px;
+            border-radius: 12px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover { border-color: var(--accent-color); background: #111; }
+        .price-card.featured { background: #111; border: 1px solid var(--accent-color); }
+
+        .price-tag { font-size: 1.8rem; font-weight: 900; margin: 15px 0; display: block; }
+        .delivery-badge {
+            background: rgba(255, 77, 48, 0.1);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .nav-links, .btn-contact-desktop { display: none; }
+            .mobile-nav { display: flex; }
+            
+            .hero { flex-direction: column-reverse; padding: 0; text-align: center; }
+            .hero-content { padding: 40px 20px 100px; }
+            
+            .hero-image { 
+                width: 100%; 
+                height: 50vh; 
+                mask-image: linear-gradient(to top, black 50%, transparent 100%);
+            }
+            
+            .hero-image img {
+                mask-image: linear-gradient(to top, black 70%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to top, black 70%, transparent 100%);
+            }
+
+            .section-padding { padding: 60px 20px; }
+            h1 { font-size: 2.8rem; }
+        }
+
+        /* Experience Horizontal Scroll for Mobile */
+        .experience-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .experience-container::-webkit-scrollbar { display: none; }
+        
+        .exp-card {
+            min-width: 280px;
+            background: #111;
+            padding: 30px;
+            border-radius: 8px;
+        }
+    </style>
 </head>
-<style>
-    :root {
-    --bg-color: #000000;
-    --accent-color: #FF4D30;
-    --text-white: #ffffff;
-    --font-main: 'Montserrat', sans-serif;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: var(--bg-color);
-    color: var(--text-white);
-    font-family: var(--font-main);
-    overflow-x: hidden;
-}
-
-/* Header & Nav */
-header {
-    padding: 20px 50px;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo { font-weight: 900; font-size: 1.2rem; }
-.logo span { display: block; line-height: 0.8; }
-
-nav ul { display: flex; list-style: none; gap: 30px; }
-nav ul a { color: #ccc; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
-
-.btn-contact {
-    background-color: var(--accent-color);
-    color: white;
-    padding: 12px 25px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.8rem;
-}
-
-/* Hero Section */
-.hero {
-    display: flex;
-    height: 80vh;
-    align-items: center;
-    padding-left: 10%;
-}
-
-.hero-content {
-    flex: 1;
-    z-index: 2;
-}
-
-.subtitle {
-    color: var(--accent-color);
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.subtitle::before {
-    content: "";
-    width: 30px;
-    height: 2px;
-    background: var(--accent-color);
-}
-
-h1 {
-    font-size: 4rem;
-    font-weight: 900;
-    line-height: 1.1;
-    margin: 20px 0;
-}
-
-.btn-primary {
-    background: var(--accent-color);
-    border: none;
-    color: white;
-    padding: 15px 30px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 20px;
-}
-
-/* Image with Fade Effect */
-.hero-image {
-    flex: 1;
-    height: 100%;
-    position: relative;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* This creates the dark fade into the background */
-    mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
-    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
-}
-
-/* Bottom Bar */
-.bottom-bar {
-    display: flex;
-    justify-content: space-between;
-    padding: 60px 10%;
-    align-items: flex-end;
-}
-
-.experience-text h2 {
-    font-size: 2rem;
-    font-weight: 900;
-}
-
-.quote {
-    max-width: 400px;
-    font-size: 0.9rem;
-    color: #bbb;
-}
-
-.author {
-    margin-top: 20px;
-    border-top: 1px solid #333;
-    padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-}
-
-.author .name { color: white; font-weight: 700; font-size: 0.8rem; }
-.author .title { font-size: 0.7rem; color: #777; }
-</style>
 <body>
 
     <header>
         <nav>
-            <div class="logo">Photo<span>graphy</span></div>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Gallery</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Contact</a></li>
+            <div class="logo">NAVI<span>HANS</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#services">Services</a></li>
             </ul>
-            <a href="#" class="btn-contact">CONTACT NOW</a>
+            <a href="javascript:void(0)" onclick="contactPopup()" class="btn-contact btn-contact-desktop" style="color: white; font-weight: 900; font-size: 0.8rem; text-decoration: none; border: 1px solid #FF4D30; padding: 8px 15px;">HIRE ME</a>
         </nav>
     </header>
 
+    <div class="mobile-nav">
+        <a href="#home" class="active"><span>🏠</span><br>Home</a>
+        <a href="#experience"><span>💼</span><br>Work</a>
+        <a href="#services"><span>💰</span><br>Pricing</a>
+        <a href="javascript:void(0)" onclick="contactPopup()"><span>📞</span><br>Contact</a>
+    </div>
+
     <main>
-        <section class="hero">
+        <section class="hero" id="home">
             <div class="hero-content">
-                <span class="subtitle">Navi hans Portfolio</span>
-                <h1>Web Developer<br>Build Website's<br>Let's build</h1>
-                <a href="https://www.instagram.com/im.__.navi/" target="_blank" class="btn-primary" style="text-decoration: none; display: inline-block;">
-    Instagram page
-</a> </div>
+                <span class="subtitle">Award-Winning Developer</span>
+                <h1>Modern Web<br>Solutions For<br>Your Brand.</h1>
+                <p style="color: #888; margin-bottom: 30px; font-size: 0.9rem;">Turning complex problems into elegant, fast-loading digital realities.</p>
+                <a href="#services" class="btn-main">GET STARTED</a>
+            </div>
             <div class="hero-image">
-                <img src="/WhatsApp Image 2026-03-19 at 6.50.20 PM.jpeg" alt="Portrait">
+                <img src="/portofiolio/whatsapp Image 2026-03-19 at 6.50.20 PM.jpeg" alt="Navi Hans">
             </div>
         </section>
 
-        <section class="bottom-bar">
-            <div class="experience-text">
-                <h2>HOW WE MAKE<br>USER EXPERIENCES</h2>
-            </div>
-            <div class="quote">
-                <p>"You can't use up creativity. The more you use, the more you have in your significant mind."</p>
-                <div class="author">
-                    <span class="name"> Coder</span>
-                    <span class="title">Digital Artist</span>
+        <section class="section-padding" id="experience">
+            <span class="subtitle">Experience</span>
+            <h2 class="section-title">5+ Years Experience</h2>
+            <div class="experience-container">
+                <div class="exp-card">
+                    <span style="color: var(--accent-color); font-weight: 700;">2024 - PRESENT</span>
+                    <h3 style="margin: 10px 0;">Lead Developer</h3>
+                    <p style="font-size: 0.85rem; color: #777;">Specializing in high-end automation and scalable backend systems.</p>
+                </div>
+                <div class="exp-card">
+                    <span style="color: var(--accent-color); font-weight: 700;">2022 - 2024</span>
+                    <h3 style="margin: 10px 0;">UI Design</h3>
+                    <p style="font-size: 0.85rem; color: #777;">Crafting user-centric interfaces that convert visitors into customers.</p>
+                </div>
+                <div class="exp-card">
+                    <span style="color: var(--accent-color); font-weight: 700;">2021 - 2022</span>
+                    <h3 style="margin: 10px 0;">Freelance</h3>
+                    <p style="font-size: 0.85rem; color: #777;">Delivered 50+ successful projects across various industries.</p>
                 </div>
             </div>
         </section>
+
+        <section class="section-padding" id="services" style="background: #050505;">
+            <span class="subtitle">Investment</span>
+            <h2 class="section-title">Pricing Packages</h2>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <span class="delivery-badge">2 HOUR DELIVERY</span>
+                    <h3>Basic</h3>
+                    <span class="price-tag">₹155 - ₹200</span>
+                    <ul style="list-style: none; font-size: 0.8rem; color: #888; margin-bottom: 25px;">
+                        <li>• Single Page Portfolio</li>
+                        <li>• Mobile Responsive</li>
+                        <li>• Contact Form</li>
+                    </ul>
+                    <button onclick="contactPopup()" style="width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; font-weight: 700;">CHOOSE</button>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="delivery-badge">1 - 2 DAYS</span>
+                    <h3>Intermediate</h3>
+                    <span class="price-tag">₹399 - ₹499</span>
+                    <ul style="list-style: none; font-size: 0.8rem; color: #888; margin-bottom: 25px;">
+                        <li>• 5 Premium Pages</li>
+                        <li>• Basic SEO Setup</li>
+                        <li>• CMS Integration</li>
+                    </ul>
+                    <button onclick="contactPopup()" style="width: 100%; padding: 12px; background: var(--accent-color); border: none; color: white; font-weight: 700;">CHOOSE</button>
+                </div>
+
+                <div class="price-card">
+                    <span class="delivery-badge">2 - 3 DAYS</span>
+                    <h3>Advanced</h3>
+                    <span class="price-tag">₹799 - ₹999</span>
+                    <ul style="list-style: none; font-size: 0.8rem; color: #888; margin-bottom: 25px;">
+                        <li>• Full E-commerce</li>
+                        <li>• Custom Animations</li>
+                        <li>• 3 Month Support</li>
+                    </ul>
+                    <button onclick="contactPopup()" style="width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; font-weight: 700;">CHOOSE</button>
+                </div>
+            </div>
+        </section>
+
+        <footer style="padding: 60px 20px 120px; text-align: center; border-top: 1px solid #111;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Navi Hans</h2>
+            <p style="color: #555; font-size: 0.8rem;">Expert Web Development • High-Speed Delivery</p>
+            <p style="color: var(--accent-color); font-weight: 700; margin-top: 15px;">+91 8264036501</p>
+        </footer>
     </main>
 
     <script>
-        window.addEventListener('load', () => {
-    const heroContent = document.querySelector('.hero-content');
-    const heroImage = document.querySelector('.hero-image');
+        function contactPopup(){
+            const num = "8264036501";
+            if(confirm("Call Navi Hans now?\nNumber: " + num)) {
+                window.location.href = "tel:" + num;
+            }
+        }
 
-    // Simple fade-in effect
-    heroContent.style.opacity = '0';
-    heroContent.style.transform = 'translateX(-50px)';
-    heroImage.style.opacity = '0';
+        // Active Link Highlighting for Mobile Nav
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.mobile-nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
 
-    setTimeout(() => {
-        heroContent.style.transition = 'all 1s ease-out';
-        heroContent.style.opacity = '1';
-        heroContent.style.transform = 'translateX(0)';
-        
-        heroImage.style.transition = 'opacity 1.5s ease-in';
-        heroImage.style.opacity = '1';
-    }, 100);
-});
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
     </script>
 </body>
 </html>
